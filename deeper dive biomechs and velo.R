@@ -56,13 +56,17 @@ finallm <- lm(data = finaldf, pitch_speed_mph~elbow_transfer_fp_br+max_shoulder_
 vif(finallm)
 summary(finallm)
 
+################################################################
+#RESIDUAL ANALYSIS
+###############################################################
+
 #okay i guess we'll check for outliers?
 #Cook's D
 sort(cooks.distance(finallm))
 barplot(cooks.distance(finallm), ylim = (0:1.1))
 abline(1,0)
 
-#hatvalues for high
+#hatvalues
 k = 6
 n = 411
 sort(hatvalues(finallm))
@@ -71,8 +75,7 @@ abline((2*((k+1)/n)),0)
 
 2*(k+1)/n
 sort(hatvalues((finallm)), decreasing = TRUE)
-#22 outliers
-22/411
+
 #DF FITS
 sort(abs(dffits(finallm)))
 2*(sqrt(k+1)/n)
@@ -85,14 +88,13 @@ abline(-2*sqrt((k+1)/n),0)
 qqnorm(rstudent(finallm))
 qqline(rstudent(finallm))
 
-#AIC model
+
 #plot fitted
 plot(finallm$fitted.values)
 #run order
 plot(rstudent(finallm))
 #partials for each regressor with rstudent
 plot(finaldf$elbow_transfer_fp_br, rstudent(finallm))
-#2700 but the pitch was 88.6 mph...
 plot(finaldf$max_shoulder_internal_rotational_velo, rstudent(finallm))
 plot(finaldf$max_torso_rotational_velo, rstudent(finallm))
 plot(finaldf$shoulder_horizontal_abduction_fp, rstudent(finallm))
@@ -205,7 +207,7 @@ r2_values <- sapply(finaldf, function(x) {
   cor(finaldf$pitch_speed_mph, x, use = "complete.obs")^2
 })
 
-# Remove the pitch_speed_mph vs itself (optional)
+
 r2_values <- r2_values[names(r2_values) != "pitch_speed_mph"]
 
 # Sort descending if you want
@@ -219,7 +221,7 @@ r2_values <- sapply(finaldf, function(x) {
   cor(finaldf$elbow_transfer_fp_br, x, use = "complete.obs")^2
 })
 
-# Remove the pitch_speed_mph vs itself (optional)
+
 r2_values <- r2_values[names(r2_values) != "elbow_transfer_fp_br"]
 
 # Sort descending if you want
@@ -232,7 +234,7 @@ r2_values <- sapply(finaldf, function(x) {
   cor(finaldf$shoulder_transfer_fp_br, x, use = "complete.obs")^2
 })
 
-# Remove the pitch_speed_mph vs itself (optional)
+# Remove the pitch_speed_mph vs itself
 r2_values <- r2_values[names(r2_values) != "shoulder_transfer_fp_br"]
 
 # Sort descending if you want
